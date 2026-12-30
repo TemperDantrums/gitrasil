@@ -12,7 +12,7 @@
 #   --install  also copy it to /Applications, replacing an earlier copy (quit that one first)
 # Environment:
 #   CODESIGN_IDENTITY  "-" (ad-hoc, the default) or a Developer ID Application identity
-#   RELEASES_REPO      the GitHub repository the update check looks at (default HighDynamics/gitrasil)
+#   RELEASES_REPO      the GitHub repository the update check looks at (default TemperDantrums/gitrasil)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -32,7 +32,7 @@ if [[ ! $version =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
     exit 1
 fi
 identity=${CODESIGN_IDENTITY:--}
-releases=${RELEASES_REPO:-HighDynamics/gitrasil}
+releases=${RELEASES_REPO:-TemperDantrums/gitrasil}
 # GitHub's own characters only (which also keeps it from breaking the sed below), and not just dots.
 if [[ ! $releases =~ ^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$ || $releases =~ (^|/)\.+(/|$) ]]; then
     echo "RELEASES_REPO should be a GitHub repository, owner/name; it's “$releases”" >&2
