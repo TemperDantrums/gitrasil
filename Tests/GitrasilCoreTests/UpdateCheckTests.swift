@@ -63,7 +63,7 @@ final class UpdateCheckTests: XCTestCase {
     private let github = FakeGitHub()
 
     private func check(_ current: String = "0.1.0", storage: MemorySettings = MemorySettings()) -> UpdateCheck {
-        UpdateCheck(current: ReleaseVersion(current)!, repository: "HighDynamics/gitrasil", storage: storage,
+        UpdateCheck(current: ReleaseVersion(current)!, repository: "TemperDantrums/gitrasil", storage: storage,
                     fetch: github.fetch, now: { [unowned self] in clock })
     }
 
@@ -130,7 +130,7 @@ final class UpdateCheckTests: XCTestCase {
         let updates = check()
         let outcome = try await updates.check()
         let expected = Release(version: ReleaseVersion("0.2.0")!,
-                               page: URL(string: "https://github.com/HighDynamics/gitrasil/releases/tag/v0.2.0")!)
+                               page: URL(string: "https://github.com/TemperDantrums/gitrasil/releases/tag/v0.2.0")!)
         XCTAssertEqual(outcome, .newer(expected))
         XCTAssertEqual(updates.available, expected, "the page is github.com's, not whatever the reply says")
     }
@@ -203,10 +203,10 @@ final class UpdateCheckTests: XCTestCase {
     }
 
     func testARepositoryIsOwnerSlashName() {
-        for text in ["HighDynamics/gitrasil", "high-dynamics/git.rasil_2", "a/b"] {
+        for text in ["TemperDantrums/gitrasil", "temper-dantrums/git.rasil_2", "a/b"] {
             XCTAssertTrue(UpdateCheck.isRepository(text), text)
         }
-        for text in ["", "gitrasil", "/gitrasil", "HighDynamics/", "a/b/c", "../..", "a/..", "a b/c", "a/b?c", "a/b#c",
+        for text in ["", "gitrasil", "/gitrasil", "TemperDantrums/", "a/b/c", "../..", "a/..", "a b/c", "a/b?c", "a/b#c",
                      "a/b|c", "a/b&c", "a/b%2F", "ö/b", "a/b\n"] {
             XCTAssertFalse(UpdateCheck.isRepository(text), text)
         }
@@ -238,7 +238,7 @@ final class UpdateCheckTests: XCTestCase {
         github.release("v0.1.0")
         try await check().check()
         let request = try XCTUnwrap(github.requests.first)
-        XCTAssertEqual(request.url?.absoluteString, "https://api.github.com/repos/HighDynamics/gitrasil/releases/latest")
+        XCTAssertEqual(request.url?.absoluteString, "https://api.github.com/repos/TemperDantrums/gitrasil/releases/latest")
         XCTAssertEqual(request.httpMethod, "GET")
         XCTAssertNil(request.httpBody)
         XCTAssertEqual(request.allHTTPHeaderFields, [

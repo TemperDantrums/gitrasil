@@ -22,7 +22,7 @@ that adds a *Gitrasil 0.2.0 Is Available* item to the menu, which opens the rele
 no hosting beyond GitHub, nothing to lose, nothing that phones home unless asked.
 
 This needs one thing first: **the downloads have to be public.** On a private repository, releases
-(and the Releases API) are visible only to collaborators. `HighDynamics/gitrasil` is therefore public,
+(and the Releases API) are visible only to collaborators. `TemperDantrums/gitrasil` is therefore public,
 under the MIT licence; the workflow keeps a switch for publishing releases to a separate
 public repository instead (below).
 
@@ -79,7 +79,7 @@ Written from `packaging/Info.plist` with the version filled in:
 | `LSMinimumSystemVersion` | `14.0` | The package's floor (Observation). |
 | `CFBundleIconFile` | `AppIcon` | |
 | `LSApplicationCategoryType` | `public.app-category.developer-tools` | |
-| `GitrasilReleasesRepository` | `HighDynamics/gitrasil` | Where the update check looks (set by the build, so a separate releases repository is one setting). |
+| `GitrasilReleasesRepository` | `TemperDantrums/gitrasil` | Where the update check looks (set by the build, so a separate releases repository is one setting). |
 
 **Version.** `VERSION` at the top of the repository holds `0.1.0`. The build script writes it into
 both version keys; the release workflow refuses a tag that isn't `v` + `VERSION`; the app reads its
@@ -157,7 +157,7 @@ certificate and key to run.
   2,000 a month); on a public one they're free.
 - **Homebrew cask.** Since 2026-09-01 the official `homebrew/cask` disables casks that fail
   Gatekeeper, and Homebrew 5 removed `--no-quarantine`, so an ad-hoc app can only go in the maintainer's own
-  tap (`HighDynamics/homebrew-tap`, then `brew install highdynamics/tap/gitrasil`). It still installs
+  tap (`TemperDantrums/homebrew-tap`, then `brew install temperdantrums/tap/gitrasil`). It still installs
   quarantined, so the *Open Anyway* step remains (or the cask strips the attribute in a `postflight`,
   which Homebrew discourages). With Developer ID and notarization a cask is pleasant, and
   `brew upgrade` becomes an update channel; official `homebrew/cask` also wants a notable, public
@@ -240,7 +240,7 @@ With no secrets it does the ad-hoc path. Two switches, both off:
   imports the certificate into a throwaway keychain, signs with it, and notarizes and staples
   (`scripts/notarize.sh`).
 - **Separate public releases repository** — repository variable `RELEASES_REPO` (for example
-  `HighDynamics/gitrasil-releases`, which needs one commit) and secret `RELEASES_TOKEN` (a
+  `TemperDantrums/gitrasil-releases`, which needs one commit) and secret `RELEASES_TOKEN` (a
   fine-grained token with *Contents: write* on that repository only). Then the release is made there
   and the app's update check looks there.
 
@@ -298,18 +298,19 @@ defaults delete gitrasil-try            # afterwards, the throwaway suite
 
 Made (October 2026):
 
-1. **Where downloads live** — `HighDynamics/gitrasil` is public, under the MIT licence (`LICENSE`).
+1. **Where downloads live** — `TemperDantrums/gitrasil` is public, under the MIT licence (`LICENSE`).
    Releases are attached to it, and the update check reads them.
 2. **Signing** — ad-hoc, with the *Open Anyway* step on first launch. No Apple Developer Program
    yet; join if more than a handful of people use it, then switch on Developer ID and notarization.
 3. **Updates** — the built opt-in daily check of the Releases API (*Updates*, above). Sparkle with
    Developer ID, later.
 4. **Homebrew** — no cask yet; a personal tap once releases are notarized.
-5. **Bundle identifier** — `io.github.highdynamics.Gitrasil` (reverse-DNS of the maintainer's GitHub
-   Pages domain, the convention for an app with no domain of its own). It is permanent after the
-   first release, so it was settled before the first tag. It lives in `CFBundleIdentifier` in
-   `packaging/Info.plist` and in the update check's scheduler identifier in `AppServices.swift`. The
-   defaults suite stays `com.gitrasil.background`, so pins and settings saved before the change
-   carry over.
+5. **Bundle identifier** — `io.github.highdynamics.Gitrasil` (reverse-DNS of the GitHub Pages domain
+   for the account name the app was first released under, the convention for an app with no domain of
+   its own). It is permanent after the first release: login items, privacy grants and updates are tied
+   to it, so it stays as it is although the account is now `TemperDantrums`. It lives in
+   `CFBundleIdentifier` in `packaging/Info.plist` and in the update check's scheduler identifier in
+   `AppServices.swift`. The defaults suite stays `com.gitrasil.background`, so pins and settings saved
+   before the change carry over.
 6. **Merging** — a ruleset on `main` requires the CI checks (Format, Lint, Build and Test), and pull
    requests merge with merge commits only. Releases are tagged from `main`.

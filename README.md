@@ -25,7 +25,7 @@ The original worktree GUI is in git history, up to the `Drop the worktree GUI` c
 ## Install
 
 Download `Gitrasil-<version>.dmg` (or the `.zip`) from the
-[latest release](https://github.com/HighDynamics/gitrasil/releases/latest). Open the disk image and
+[latest release](https://github.com/TemperDantrums/gitrasil/releases/latest). Open the disk image and
 drag Gitrasil onto Applications; from the zip, double-click it and move Gitrasil to Applications
 yourself. It needs macOS 14 or later and runs on Apple silicon and Intel Macs. Then open it
 from Spotlight: it lives in the menu bar (no Dock icon), and its menu has Quit.
